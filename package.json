@@ -1,0 +1,320 @@
+{
+  "name": "zovo-package-json-auditor",
+  "displayName": "package.json & Lockfile Audit",
+  "description": "Inspect package.json, pnpm-workspace.yaml, .npmrc and *.pkg.json offline in VS Code: scripts, dependencies, devDependencies, peerDependencies, overrides, workspaces, exports and supply-chain findings without running npm or calling the network.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/package-json-auditor-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/package-json-auditor-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/package-json-auditor-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "package.json",
+    "npm",
+    "pnpm",
+    "npmrc",
+    "supply-chain",
+    "dependencies",
+    "audit",
+    "inspector"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-pkgview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-pkgview.viewer",
+        "displayName": "package.json & Lockfile Audit",
+        "selector": [
+          {
+            "filenamePattern": "package.json"
+          },
+          {
+            "filenamePattern": "pnpm-workspace.yaml"
+          },
+          {
+            "filenamePattern": ".npmrc"
+          },
+          {
+            "filenamePattern": "*.pkg.json"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoPkgview.openWith",
+        "title": "Open in package.json & Lockfile Audit",
+        "category": "package.json & Lockfile Audit",
+        "icon": "$(package)"
+      },
+      {
+        "command": "zovoPkgview.openSample",
+        "title": "Open the Sample package.json File",
+        "category": "package.json & Lockfile Audit"
+      },
+      {
+        "command": "zovoPkgview.openWalkthrough",
+        "title": "Get Started",
+        "category": "package.json & Lockfile Audit"
+      },
+      {
+        "command": "zovoPkgview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "package.json & Lockfile Audit"
+      },
+      {
+        "command": "zovoPkgview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "package.json & Lockfile Audit"
+      },
+      {
+        "command": "zovoPkgview.auditSupplyChain",
+        "title": "Audit npm supply-chain and scripts (Pro, 1 free try)",
+        "category": "package.json & Lockfile Audit"
+      },
+      {
+        "command": "zovoPkgview.diffPackages",
+        "title": "Compare two package.json files (Pro, 1 free try)",
+        "category": "package.json & Lockfile Audit"
+      },
+      {
+        "command": "zovoPkgview.exportDepReport",
+        "title": "Export dependency and script report (Pro, 1 free try)",
+        "category": "package.json & Lockfile Audit"
+      },
+      {
+        "command": "zovoPkgview.zovoPro.auditSupplyChain",
+        "title": "Zovo Pro: Audit npm supply-chain and scripts"
+      },
+      {
+        "command": "zovoPkgview.zovoPro.diffPackages",
+        "title": "Zovo Pro: Compare two package.json files"
+      },
+      {
+        "command": "zovoPkgview.zovoPro.exportDepReport",
+        "title": "Zovo Pro: Export dependency and script report"
+      },
+      {
+        "command": "zovoPkgview.zovoTitle.auditSupplyChain",
+        "title": "Zovo Pro: Audit npm supply-chain and scripts"
+      },
+      {
+        "command": "zovoPkgview.zovoTitle.diffPackages",
+        "title": "Zovo Pro: Compare two package.json files"
+      },
+      {
+        "command": "zovoPkgview.zovoTitle.exportDepReport",
+        "title": "Zovo Pro: Export dependency and script report"
+      },
+      {
+        "command": "zovoPkgview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPkgview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPkgview.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPkgview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPkgview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPkgview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPkgview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoPkgview.zovoTitle.auditSupplyChain",
+          "when": "activeCustomEditorId == 'zovo-pkgview.viewer' && config.zovoPkgview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPkgview.zovoTitle.diffPackages",
+          "when": "activeCustomEditorId == 'zovo-pkgview.viewer' && config.zovoPkgview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPkgview.zovoTitle.exportDepReport",
+          "when": "activeCustomEditorId == 'zovo-pkgview.viewer' && config.zovoPkgview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoPkgview.openWith",
+          "when": "resourceFilename =~ /^(package\\.json|pnpm-workspace\\.yaml|\\.npmrc|.*\\.pkg\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoPkgview.zovoPro.auditSupplyChain",
+          "when": "resourceFilename =~ /^(package\\.json|pnpm-workspace\\.yaml|\\.npmrc|.*\\.pkg\\.json)$/i && !explorerResourceIsFolder && config.zovoPkgview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPkgview.zovoPro.diffPackages",
+          "when": "resourceFilename =~ /^(package\\.json|pnpm-workspace\\.yaml|\\.npmrc|.*\\.pkg\\.json)$/i && !explorerResourceIsFolder && config.zovoPkgview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPkgview.zovoPro.exportDepReport",
+          "when": "resourceFilename =~ /^(package\\.json|pnpm-workspace\\.yaml|\\.npmrc|.*\\.pkg\\.json)$/i && !explorerResourceIsFolder && config.zovoPkgview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoPkgview.auditSupplyChain",
+          "when": "config.zovoPkgview.showProTools"
+        },
+        {
+          "command": "zovoPkgview.diffPackages",
+          "when": "config.zovoPkgview.showProTools"
+        },
+        {
+          "command": "zovoPkgview.exportDepReport",
+          "when": "config.zovoPkgview.showProTools"
+        },
+        {
+          "command": "zovoPkgview.zovoPro.auditSupplyChain",
+          "when": "false"
+        },
+        {
+          "command": "zovoPkgview.zovoPro.diffPackages",
+          "when": "false"
+        },
+        {
+          "command": "zovoPkgview.zovoPro.exportDepReport",
+          "when": "false"
+        },
+        {
+          "command": "zovoPkgview.zovoTitle.auditSupplyChain",
+          "when": "false"
+        },
+        {
+          "command": "zovoPkgview.zovoTitle.diffPackages",
+          "when": "false"
+        },
+        {
+          "command": "zovoPkgview.zovoTitle.exportDepReport",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "package.json & Lockfile Audit",
+      "properties": {
+        "zovoPkgview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in package.json & Lockfile Audit."
+        },
+        "zovoPkgview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Package entries shown on one page."
+        },
+        "zovoPkgview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (supply-chain audit, package.json diff and dependency report export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoPkgview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 package.json, pnpm-workspace.yaml or .npmrc files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoPkgview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.pkgview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoPkgview.start",
+        "title": "Get started with package.json & Lockfile Audit",
+        "description": "Inspect package.json, pnpm-workspace.yaml and .npmrc files in VS Code offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a package.json or .npmrc file",
+            "description": "Click any package.json, pnpm-workspace.yaml, .npmrc or *.pkg.json file in the Explorer, or run Open in package.json & Lockfile Audit.\n[Open the sample package.json file](command:zovoPkgview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A package.json file open in the inspector showing scripts, dependencies, overrides, workspaces, exports and supply-chain security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoPkgview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
